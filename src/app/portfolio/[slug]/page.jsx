@@ -49,7 +49,7 @@ const projects = [
     description:
       "This website is a news portal that I created using vanilla JavaScript. I implemented several things in its development including API integration, dynamic content rendering, and responsive design.",
     longDescription:
-      "A fully functional news portal built entirely with vanilla JavaScript — no frameworks. It consumes a public news REST API to fetch and display articles in real time. Features include dynamic category filtering, article search, a hero slider, and lazy-loading images for optimal performance.",
+      "A fully functional news portal built entirely with vanilla JavaScript, no frameworks. It consumes a public news REST API to fetch and display articles in real time. Features include dynamic category filtering, article search, a hero slider, and lazy-loading images for optimal performance.",
     image: "/img-sulistiyo-news.png",
     stack: ["HTML", "CSS", "JavaScript", "REST API"],
     features: [
@@ -64,20 +64,21 @@ const projects = [
   },
   {
     slug: "admin-app",
-    title: "Admin Application",
-    subtitle: "Dashboard Management App",
+    title: "CoreAccess",
+    subtitle: "Banking Identity & Access Management",
     description:
-      "An application that can be used by administrators to manage the system. It features user management, role-based access control, and an analytics dashboard.",
+      "A full-stack employee identity & access management console built as a banking case study. Every account change (create, edit, suspend, or off-board) requires maker–checker approval, protected by NIP + password login with OTP step-up and a compliance-grade audit trail.",
     longDescription:
-      "A full-featured admin dashboard designed for system administrators. Built with React.js and a clean component architecture, it provides comprehensive tools for managing users, monitoring system metrics, and configuring application settings. The UI focuses on clarity and efficiency for power users.",
+      "Built end-to-end with Next.js 14 and Prisma over SQLite, CoreAccess models how a real bank back-office governs employee access. Four distinct roles (Super Admin, Admin as Maker, Approver as Checker, and Auditor) enforce separation of duties structurally: no single role can both submit and approve a change. Authentication uses NIP + password with a step-up OTP (hashed, expiring, rate-limited) and database-backed, individually revocable sessions instead of a bare JWT, plus account lockout after repeated failed logins. Every employee create, edit, suspension, or permanent off-boarding is submitted as a change request with a field-level before/after diff, sits in an approval queue, and only takes effect once a different user approves it, with a self-approval guard even for edge cases. Every auth event and governance decision writes to an append-only audit log with filtering and CSV export. The UI is a hand-built design system (IBM Plex type, a navy/gold enterprise palette, dense sortable data tables), deliberately built to avoid the generic AI-dashboard look.",
     image: "/img-admin-app.png",
-    stack: ["React.js", "Tailwind CSS", "Node.js", "REST API"],
+    stack: ["Next.js 14", "TypeScript", "Prisma", "SQLite", "Tailwind CSS", "Radix UI", "Zod"],
     features: [
-      "User & role management",
-      "Interactive analytics dashboard",
-      "System configuration panel",
-      "Activity logging",
-      "Responsive admin interface",
+      "Maker–checker approval workflow with field-level before/after diff review",
+      "NIP + password login with hashed, expiring, rate-limited OTP step-up",
+      "Database-backed sessions with per-device revoke, not a bare JWT",
+      "Account lockout after repeated failed logins & forced reset for new accounts",
+      "Append-only audit trail covering every auth & governance event, with CSV export",
+      "4-role access model enforcing structural separation of duties",
     ],
     urlApp: "https://muhamadwindy.github.io/admin-app/",
     urlGithub: "https://github.com/muhamadwindy/admin-app",
@@ -107,9 +108,9 @@ const projects = [
     title: "IDX Stock Screener",
     subtitle: "Fintech · Stock Analysis Dashboard",
     description:
-      "A full-stack stock screening application for the Indonesian Stock Exchange (IDX), targeting syariah-compliant non-bank equities. The system scores each stock across three dimensions — fundamental health, technical momentum, and broker flow (institutional accumulation detection) — then ranks them by composite score on a live dashboard.",
+      "A full-stack stock screening application for the Indonesian Stock Exchange (IDX), targeting syariah-compliant non-bank equities. The system scores each stock across three dimensions (fundamental health, technical momentum, and broker flow for institutional accumulation detection), then ranks them by composite score on a live dashboard.",
     longDescription:
-      "Built end-to-end in under two weeks, this project brings together a Python ETL pipeline (GitHub Actions, daily cron), a Neon PostgreSQL database managed by Drizzle ORM, and a Next.js 14 App Router dashboard. Fundamental data is fetched quarterly from Yahoo Finance (yfinance) and scored by revenue/EPS YoY growth, gross margin trend, DER, and interest coverage. Technical indicators (RSI, SMA, volume z-score, price action) are computed in pure pandas. Broker flow uses publicly available IDX broker summary data to detect patterns consistent with institutional accumulation. The dashboard features a real-time IHSG chart via TradingView widget, a score-distribution sidebar, and one-click links to Stockbit or TradingView for each stock — all with full light/dark mode support.",
+      "Built end-to-end in under two weeks, this project brings together a Python ETL pipeline (GitHub Actions, daily cron), a Neon PostgreSQL database managed by Drizzle ORM, and a Next.js 14 App Router dashboard. Fundamental data is fetched quarterly from Yahoo Finance (yfinance) and scored by revenue/EPS YoY growth, gross margin trend, DER, and interest coverage. Technical indicators (RSI, SMA, volume z-score, price action) are computed in pure pandas. Broker flow uses publicly available IDX broker summary data to detect patterns consistent with institutional accumulation. The dashboard features a real-time IHSG chart via TradingView widget, a score-distribution sidebar, and one-click links to Stockbit or TradingView for each stock, all with full light/dark mode support.",
     image: "/img-saham-screener.png",
     stack: [
       "Next.js 14", "TypeScript", "Drizzle ORM", "Neon PostgreSQL",
@@ -154,7 +155,7 @@ const projects = [
     title: "GRC plus",
     subtitle: "Integrated Risk Review Workflow",
     description:
-      "A full-stack governance, risk & compliance platform that takes a business activity from 1st Line risk self-assessment, through 2nd Line validation, to signed official memos and follow-up monitoring — all on an audited, role-based approval chain.",
+      "A full-stack governance, risk & compliance platform that takes a business activity from 1st Line risk self-assessment, through 2nd Line validation, to signed official memos and follow-up monitoring, all on an audited, role-based approval chain.",
     longDescription:
       "GRC plus digitizes the risk review process of a regulated institution end to end. A unit's staff picks an activity template, assesses each risk's inherent level and control effectiveness (KPMR), and the system computes net risk, a composite score, and a recommendation with integer-exact arithmetic. The submission then climbs the 1st Line approval chain; activities above the director-group limit continue to the 2nd Line, where it is dispositioned to a reviewer who validates every risk against a side-by-side 1st vs 2nd Line comparison grid. Official memos (Nota Dinas) are written in a page-accurate TipTap editor on an A4 canvas, receive temporary then final numbers, are signed automatically when the director approves, and render to PDF with a QR code that resolves to a public verification page. Reports (Executive Summary) are generated as PDFs from the same data the screens use. Every change is protected by row locks and optimistic versioning, recorded in workflow history and an audit log, and pushed to users as in-app notifications and a unified task inbox. Built with Next.js 16 App Router, Prisma 7 on Neon PostgreSQL, Argon2id authentication with idle/absolute session limits, and a light/dark design system.",
     image: "/img-grc-plus.png",

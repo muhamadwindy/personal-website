@@ -22,6 +22,17 @@ export const portfolioData = [
     urlGithub: "",
   },
   {
+    slug: "musholla-baitul-muttaqin",
+    title: "Musholla Baitul Muttaqin",
+    subtitle: "Mosque Profile Website",
+    description:
+      "A profile website for Musholla Baitul Muttaqin, providing information about prayer schedules, mosque activities, and facilities for the community.",
+    image: "/img-musholla-baitul-muttaqin.png",
+    stack: ["Next.js", "Tailwind CSS"],
+    urlApp: "https://musholla-baitul-muttaqin.vercel.app/",
+    urlGithub: "",
+  },
+  {
     slug: "news-portal",
     title: "Sulistiyo News",
     subtitle: "News Portal Website",
@@ -34,12 +45,12 @@ export const portfolioData = [
   },
   {
     slug: "admin-app",
-    title: "Admin Application",
-    subtitle: "Dashboard Management App",
+    title: "CoreAccess",
+    subtitle: "Banking Identity & Access Management",
     description:
-      "The idea of this application is an application that can be used by administrators to manage the system. It features user management, role-based access control, and analytics dashboard.",
+      "Full-stack employee identity & access management console built as a banking case study. Every account change requires maker–checker approval, guarded by OTP step-up login and a compliance-grade, append-only audit trail.",
     image: "/img-admin-app.png",
-    stack: ["React.js", "Tailwind CSS", "Node.js"],
+    stack: ["Next.js 14", "TypeScript", "Prisma", "SQLite"],
     urlApp: "https://muhamadwindy.github.io/admin-app/",
     urlGithub: "https://github.com/muhamadwindy/admin-app",
   },
@@ -53,16 +64,5 @@ export const portfolioData = [
     stack: ["HTML", "CSS", "JavaScript", "PWA"],
     urlApp: "https://muhamadwindy.github.io/restologi",
     urlGithub: "https://github.com/muhamadwindy/restologi",
-  },
-  {
-    slug: "musholla-baitul-muttaqin",
-    title: "Musholla Baitul Muttaqin",
-    subtitle: "Mosque Profile Website",
-    description:
-      "A profile website for Musholla Baitul Muttaqin, providing information about prayer schedules, mosque activities, and facilities for the community.",
-    image: "/img-musholla-baitul-muttaqin.png",
-    stack: ["Next.js", "Tailwind CSS"],
-    urlApp: "https://musholla-baitul-muttaqin.vercel.app/",
-    urlGithub: "",
   },
 ];
