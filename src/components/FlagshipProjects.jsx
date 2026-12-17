@@ -2,6 +2,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useLanguage } from "@/components/LanguageProvider";
+import ButtonIcon from "@/components/ButtonIcon";
 
 const serifStyle = { fontFamily: "var(--font-serif), Georgia, serif" };
 
@@ -9,13 +10,13 @@ const copy = {
   en: {
     tag: "Flagship work",
     flagship: "Flagship",
-    title: "Two systems built for regulated finance",
+    title: "Three systems built for regulated finance",
     lead: "Enterprise applications for financial institutions, where every approval, number, and document has to stand up to an audit.",
     built: "What it does",
     stack: "Built with",
     details: "Read the case study",
     live: "Open the live demo",
-    liveNote: "opens grc-plus.vercel.app",
+    liveNote: "opens",
     confidential: "Internal enterprise system. Screens shown with client data hidden.",
     projects: {
       LOS: {
@@ -34,18 +35,26 @@ const copy = {
           "Auto-numbered, auto-signed memos with QR verification and a monitoring dashboard",
         ],
       },
+      "kpi-plus": {
+        pitch: "One full Balanced Scorecard appraisal cycle for a fictional bank, from KPI sheet to Excel recap.",
+        points: [
+          "Automatic scoring: achievement capped at 120%, weights 5 to 40, total exactly 100 before submit",
+          "Two-level approval with notes per indicator, history, delegation during leave, and notifications",
+          "Admin dashboard per status and unit, appreciation board, and recap export to Excel",
+        ],
+      },
     },
   },
   id: {
     tag: "Karya unggulan",
     flagship: "Unggulan",
-    title: "Dua sistem untuk industri keuangan yang diawasi regulator",
+    title: "Tiga sistem untuk industri keuangan yang diawasi regulator",
     lead: "Aplikasi enterprise untuk lembaga keuangan, di mana setiap persetujuan, angka, dan dokumen harus lolos audit.",
     built: "Fungsinya",
     stack: "Dibangun dengan",
     details: "Baca studi kasus",
     live: "Buka demo langsung",
-    liveNote: "membuka grc-plus.vercel.app",
+    liveNote: "membuka",
     confidential: "Sistem internal enterprise. Data klien pada tampilan disamarkan.",
     projects: {
       LOS: {
@@ -62,6 +71,14 @@ const copy = {
           "Skor risiko inheren, KPMR, net risk, dan komposit dihitung otomatis",
           "Perbandingan 1st vs 2nd Line yang menandai setiap nilai yang diubah validator",
           "Nota Dinas bernomor & bertanda tangan otomatis dengan verifikasi QR, plus dashboard monitoring",
+        ],
+      },
+      "kpi-plus": {
+        pitch: "Satu siklus penilaian Balanced Scorecard untuk bank fiktif, dari lembar KPI sampai rekap Excel.",
+        points: [
+          "Skor otomatis: capaian dibatasi 120%, bobot 5 sampai 40, total tepat 100 sebelum submit",
+          "Persetujuan berjenjang dengan catatan per indikator, riwayat, delegasi saat cuti, dan notifikasi",
+          "Dashboard admin per status dan unit, papan apresiasi, dan export rekap ke Excel",
         ],
       },
     },
@@ -84,6 +101,14 @@ const flagships = [
     image: "/img-los.png",
     stack: ["React.js", "Node.js", "SQL Server", "REST API"],
     urlApp: "",
+  },
+  {
+    slug: "kpi-plus",
+    num: "03",
+    title: "KPI Plus",
+    image: "/img-kpi-plus-hero.png",
+    stack: ["Next.js 16", "TypeScript", "Prisma 7", "PostgreSQL", "Better Auth", "Recharts"],
+    urlApp: "https://kpi-plus.vercel.app/",
   },
 ];
 
@@ -187,7 +212,8 @@ export default function FlagshipProjects({ withHeading = true, priority = false,
                 </p>
 
                 <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
-                  <Link href={`/portfolio/${p.slug}`} className={`${k.button} text-sm`}>
+                  <Link href={`/portfolio/${p.slug}`} className={`${k.button} text-sm gap-2`}>
+                    <ButtonIcon name="caseStudy" />
                     {t.details}
                   </Link>
                   {p.urlApp ? (
@@ -195,9 +221,10 @@ export default function FlagshipProjects({ withHeading = true, priority = false,
                       href={p.urlApp}
                       target="_blank"
                       rel="noreferrer"
-                      className={`text-sm font-semibold underline underline-offset-4 ${k.link}`}>
+                      className={`inline-flex items-center gap-1.5 text-sm font-semibold underline underline-offset-4 ${k.link}`}>
                       {t.live}
-                      <span className="sr-only"> ({t.liveNote})</span>
+                      <ButtonIcon name="external" className="w-3.5 h-3.5" />
+                      <span className="sr-only"> ({t.liveNote} {new URL(p.urlApp).host})</span>
                     </a>
                   ) : (
                     <span className={`text-xs max-w-xs ${k.muted}`}>{t.confidential}</span>

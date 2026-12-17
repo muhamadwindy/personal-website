@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useTheme } from "./ThemeProvider";
 import { useLanguage } from "./LanguageProvider";
+import Flag from "./Flag";
 import i18n from "@/data/i18n";
 import {
   SunIcon,
@@ -86,9 +87,7 @@ export default function Navbar() {
               aria-label="Toggle language"
               title={lang === "en" ? "Ganti ke Bahasa Indonesia" : "Switch to English"}
               className="h-8 px-2.5 rounded-lg flex items-center gap-1.5 text-xs font-bold text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white hover:bg-gray-100 dark:hover:bg-white/5 transition-all duration-150 tracking-wide">
-              <span className="text-base leading-none">
-                {lang === "en" ? "🇮🇩" : "🇬🇧"}
-              </span>
+              <Flag code={lang === "en" ? "id" : "en"} />
               <span>{lang === "en" ? "ID" : "EN"}</span>
             </button>
 
@@ -110,8 +109,10 @@ export default function Navbar() {
             <button
               onClick={toggleLang}
               aria-label="Toggle language"
-              className="h-9 px-2 rounded-lg flex items-center text-base hover:bg-gray-100 dark:hover:bg-white/5 transition-colors">
-              {lang === "en" ? "🇮🇩" : "🇬🇧"}
+              title={lang === "en" ? "Ganti ke Bahasa Indonesia" : "Switch to English"}
+              className="h-9 px-2 rounded-lg flex items-center gap-1.5 text-xs font-bold text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-white/5 transition-colors">
+              <Flag code={lang === "en" ? "id" : "en"} />
+              <span>{lang === "en" ? "ID" : "EN"}</span>
             </button>
             <button
               onClick={toggleTheme}

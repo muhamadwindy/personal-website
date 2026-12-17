@@ -7,11 +7,7 @@ const i18n = {
     home: {
       badge: "Available for opportunities",
       greeting: "> Hello World!",
-      desc1: "Full-stack developer with 10+ years of experience, specializing in .NET (C#) and Next.js. I build enterprise APIs, modern UIs, and everything in between.",
-      desc2Start: "IT Finance & Banking consultant, experienced in building",
-      desc2GRC: "GRC systems",
-      desc2LOS: "Loan Origination Systems",
-      desc2End: ", and enterprise banking operational applications.",
+      desc1: "IT banking consultant for loan origination, SLIK OJK scoring and GRC. With 10+ years in software development, I also build the systems myself in .NET (C#) and Next.js, from enterprise APIs to the screens people use every day.",
       hireMe: "Hire Me",
       viewPortfolio: "View Portfolio",
       contact: "Contact",
@@ -25,7 +21,7 @@ const i18n = {
       delivered: "In Portfolio",
       available: "Available",
       roles: ["IT Banking Consultant", "Software Developer"],
-      lead: "I build the systems banks use to approve loans and review risk.",
+      lead: "I help banks and financial institutions design credit, risk (GRC) and performance appraisal processes that are measurable and audit-ready, then build the systems behind them.",
       expertiseTitle: "Areas of expertise",
       expertise: [
         { title: "Loan Origination System", desc: "End-to-end credit workflow: application, analysis, approval, disbursement." },
@@ -38,9 +34,9 @@ const i18n = {
       howIHelpHighlight: "help you",
       stats: [
         { value: "10+", label: "Years Experience" },
-        { value: "8", label: "Portfolio Projects" },
-        { value: "6", label: "Live Demos" },
-        { value: "4", label: "Public Repositories" },
+        { value: "9", label: "Portfolio Projects" },
+        { value: "7", label: "Live Demos" },
+        { value: "5", label: "Public Repositories" },
       ],
       services: {
         ai: {
@@ -188,11 +184,7 @@ const i18n = {
     home: {
       badge: "Tersedia untuk peluang kerja",
       greeting: "> Halo Dunia!",
-      desc1: "Developer full-stack dengan 10+ tahun pengalaman, spesialisasi di .NET (C#) dan Next.js. Saya membangun enterprise API, UI modern, dan semua di antaranya.",
-      desc2Start: "Konsultan IT Finance & Banking, berpengalaman membangun",
-      desc2GRC: "sistem GRC",
-      desc2LOS: "Loan Origination System",
-      desc2End: ", dan aplikasi operasional perbankan enterprise.",
+      desc1: "Konsultan IT perbankan untuk loan origination, skoring SLIK OJK, dan GRC. Dengan pengalaman 10+ tahun di pengembangan software, saya juga membangun sistemnya sendiri dengan .NET (C#) dan Next.js, dari API enterprise sampai tampilan yang dipakai sehari-hari.",
       hireMe: "Hubungi Saya",
       viewPortfolio: "Lihat Portofolio",
       contact: "Kontak",
@@ -206,7 +198,7 @@ const i18n = {
       delivered: "Di Portofolio",
       available: "Tersedia",
       roles: ["IT Banking Consultant", "Software Developer"],
-      lead: "Saya membangun sistem yang dipakai bank untuk menyetujui kredit dan mereview risiko.",
+      lead: "Saya membantu bank dan lembaga keuangan merancang proses kredit, manajemen risiko (GRC), dan penilaian kinerja yang terukur dan siap diaudit, lalu membangun sistemnya.",
       expertiseTitle: "Bidang keahlian",
       expertise: [
         { title: "Loan Origination System", desc: "Alur kredit menyeluruh: pengajuan, analisis, persetujuan, pencairan." },
@@ -219,9 +211,9 @@ const i18n = {
       howIHelpHighlight: "membantu Anda",
       stats: [
         { value: "10+", label: "Tahun Pengalaman" },
-        { value: "8", label: "Proyek Portofolio" },
-        { value: "6", label: "Demo Langsung" },
-        { value: "4", label: "Repositori Publik" },
+        { value: "9", label: "Proyek Portofolio" },
+        { value: "7", label: "Demo Langsung" },
+        { value: "5", label: "Repositori Publik" },
       ],
       services: {
         ai: {

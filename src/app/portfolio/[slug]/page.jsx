@@ -131,6 +131,51 @@ const projects = [
     urlGithub: "https://github.com/muhamadwindy/saham-screener",
   },
   {
+    slug: "kpi-plus",
+    title: "KPI Plus",
+    subtitle: "Employee KPI Management · Balanced Scorecard",
+    description:
+      "An employee KPI management app based on the Balanced Scorecard, built for the fictional bank \"Bank Sulistiyo Kusumo\". It handles one full appraisal cycle: admins prepare master data and KPI sheets, employees enter results and evidence, managers 1 and 2 approve or return the sheet, and HR follows progress on a dashboard and exports to Excel.",
+    longDescription:
+      "I designed and built KPI Plus on my own, full-stack. Scores are calculated automatically: achievement is capped at 120%, each indicator carries a weight of 5 to 40, and the total weight must be exactly 100 before a sheet can be submitted. Approval goes to manager 1 and then manager 2, with notes per indicator, a full history, delegation while a manager is on leave, and notifications. Admins get a dashboard with progress per status, score per unit, grade distribution, an appreciation board and an Excel export of the recap. Master data supports CSV import and export, every change lands in an audit log, and the company profile (name, logo, brand color) can be configured. The live demo lets you pick a role to fill in the login email, and a reset button restores the demo data. All names, units and numbers in the app are fictional.",
+    image: "/img-kpi-plus-hero.png",
+    stack: [
+      "Next.js 16", "TypeScript", "PostgreSQL (Neon)", "Prisma 7", "Better Auth",
+      "Tailwind CSS 4", "Recharts", "ExcelJS", "Vitest", "PGlite", "Playwright", "Vercel",
+    ],
+    features: [
+      "KPI sheet with automatic scoring: achievement capped at 120%, weight 5 to 40 per indicator, total exactly 100 before submit",
+      "Two-level approval (manager 1, then manager 2) with notes per indicator, history, delegation during leave, and notifications",
+      "Admin dashboard: progress per status, score per unit, grade distribution, appreciation board, recap export to Excel",
+      "Master data with CSV import and export, audit log, and a configurable company profile (name, logo, brand color)",
+      "Demo access by picking a role, plus a button that resets the demo data",
+      "Next.js 16 App Router with Server Actions and Cache Components; PostgreSQL on Neon with Prisma 7 SQL migrations",
+      "Better Auth for login, password reset and rate limiting; light and dark theme with Tailwind CSS 4",
+      "120 unit tests with Vitest and PGlite, plus Playwright end-to-end tests per role",
+    ],
+    urlApp: "https://kpi-plus.vercel.app/",
+    urlGithub: "https://github.com/muhamadwindy/kpi-plus",
+    locales: {
+      id: {
+        subtitle: "Manajemen KPI Pegawai · Balanced Scorecard",
+        description:
+          "Aplikasi manajemen KPI pegawai berbasis Balanced Scorecard untuk bank fiktif \"Bank Sulistiyo Kusumo\". Satu siklus penilaian ditangani dari awal sampai akhir: admin menyiapkan data master dan lembar, pegawai mengisi realisasi dan bukti, atasan 1 dan 2 menyetujui atau mengembalikan, dan HR melihat dashboard serta export Excel.",
+        longDescription:
+          "Saya merancang dan membangun KPI Plus sendiri, full-stack. Skor dihitung otomatis: capaian dibatasi 120%, bobot tiap indikator 5 sampai 40, dan total bobot harus tepat 100 sebelum lembar bisa di-submit. Persetujuan berjalan ke atasan 1 lalu atasan 2, dengan catatan per indikator, riwayat, delegasi saat atasan cuti, dan notifikasi. Admin punya dashboard berisi progres per status, skor per unit, distribusi predikat, papan apresiasi, dan export rekap ke Excel. Data master bisa di-import dan di-export lewat CSV, setiap perubahan tercatat di audit log, dan profil perusahaan (nama, logo, warna brand) bisa diatur. Di demo live, klik salah satu peran untuk mengisi email login, dan tombol reset mengembalikan data demo ke kondisi awal. Semua nama, unit, dan angka di aplikasi ini fiktif.",
+        features: [
+          "Lembar KPI dengan skor otomatis: capaian dibatasi 120%, bobot 5 sampai 40 per indikator, total bobot tepat 100 sebelum submit",
+          "Persetujuan berjenjang (atasan 1, lalu atasan 2) dengan catatan per indikator, riwayat, delegasi saat atasan cuti, dan notifikasi",
+          "Dashboard admin: progres per status, skor per unit, distribusi predikat, papan apresiasi, export rekap ke Excel",
+          "Data master dengan import/export CSV, audit log, dan profil perusahaan yang bisa diatur (nama, logo, warna brand)",
+          "Akses demo dengan memilih peran, plus tombol untuk mereset data demo",
+          "Next.js 16 App Router dengan Server Actions dan Cache Components; PostgreSQL di Neon dengan migrasi SQL Prisma 7",
+          "Better Auth untuk login, reset password, dan rate limit; tema terang dan gelap dengan Tailwind CSS 4",
+          "120 test unit dengan Vitest dan PGlite, plus test E2E Playwright per peran",
+        ],
+      },
+    },
+  },
+  {
     slug: "musholla-baitul-muttaqin",
     title: "Musholla Baitul Muttaqin",
     subtitle: "Mosque Profile Website",

@@ -5,11 +5,11 @@ import { useLanguage } from "@/components/LanguageProvider";
 import i18n from "@/data/i18n";
 import FlagshipProjects from "@/components/FlagshipProjects";
 
-// LOS & GRC plus tampil di <FlagshipProjects />; grid ini berisi proyek lainnya.
+// GRC plus, LOS & KPI Plus tampil di <FlagshipProjects />; grid ini berisi proyek lainnya.
 const projects = [
   {
     slug: "musholla-baitul-muttaqin",
-    num: "03",
+    num: "04",
     title: "Musholla Baitul Muttaqin",
     subtitle: "Mosque Profile Website",
     category: "Web",
@@ -21,7 +21,7 @@ const projects = [
   },
   {
     slug: "saham-screener",
-    num: "04",
+    num: "05",
     title: "IDX Stock Screener",
     subtitle: "Fintech · Stock Analysis Dashboard",
     category: "Fintech",
@@ -34,7 +34,7 @@ const projects = [
   },
   {
     slug: "admin-app",
-    num: "05",
+    num: "06",
     title: "CoreAccess",
     subtitle: "Banking Identity & Access Management",
     category: "Enterprise",
@@ -46,7 +46,7 @@ const projects = [
   },
   {
     slug: "company-profile",
-    num: "06",
+    num: "07",
     title: "Sulistiyo IT Company",
     subtitle: "Company Profile Website",
     category: "Web",
@@ -58,7 +58,7 @@ const projects = [
   },
   {
     slug: "news-portal",
-    num: "07",
+    num: "08",
     title: "Sulistiyo News",
     subtitle: "News Portal Website",
     category: "Web",
@@ -70,7 +70,7 @@ const projects = [
   },
   {
     slug: "restologi",
-    num: "08",
+    num: "09",
     title: "Restaurant Catalog",
     subtitle: "Progressive Web App",
     category: "PWA",

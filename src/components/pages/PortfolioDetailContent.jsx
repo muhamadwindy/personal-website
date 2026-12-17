@@ -5,9 +5,11 @@ import Link from "next/link";
 import { useLanguage } from "@/components/LanguageProvider";
 import i18n from "@/data/i18n";
 
-export default function PortfolioDetailContent({ project }) {
+export default function PortfolioDetailContent({ project: base }) {
   const { lang } = useLanguage();
   const t = i18n[lang].portfolioDetail;
+  // Teks proyek default bahasa Inggris; `locales.id` (jika ada) menimpa field yang diterjemahkan.
+  const project = { ...base, ...(base.locales?.[lang] ?? {}) };
 
   return (
     <div className="relative pt-28 pb-20">
