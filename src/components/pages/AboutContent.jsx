@@ -1,4 +1,5 @@
 "use client";
+import HeroGrid from "@/components/HeroGrid";
 import Image from "next/image";
 import imgAbout from "@/assets/image/nggon-about.png";
 import { useLanguage } from "@/components/LanguageProvider";
@@ -46,7 +47,8 @@ export default function AboutContent() {
   const t = i18n[lang].about;
 
   return (
-    <div className="relative pt-28 pb-20">
+    <div className="relative isolate pt-28 pb-20">
+      <HeroGrid />
       <div className="relative px-5 sm:px-8 lg:px-12">
         <div className="grid lg:grid-cols-12 gap-12 lg:gap-16 items-center mb-20">
           <div className="lg:col-span-7">

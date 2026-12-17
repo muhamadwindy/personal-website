@@ -2,7 +2,8 @@
 import Link from "next/link";
 import TypewriterRole from "@/components/TypewriterRole";
 import FlagshipProjects from "@/components/FlagshipProjects";
-import BankIllustration from "./BankIllustration";
+import ExpertiseAnimation from "./ExpertiseAnimation";
+import HeroGrid from "@/components/HeroGrid";
 import ButtonIcon from "@/components/ButtonIcon";
 import { EXPERTISE_ICONS, pad, Socials, StatusBadge, ServiceList } from "./shared";
 
@@ -21,18 +22,7 @@ export default function HomeBlend({ t }) {
   return (
     <div className="pt-24 lg:pt-28">
       <section className="relative isolate px-5 sm:px-8 lg:px-12 pb-16">
-        {/* Grid kertas kerja: warna garis lewat currentColor, memudar ke bawah dan pinggir. */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 -top-28 bottom-0 -z-10 text-violet-600/[0.07] dark:text-white/[0.05]"
-          style={{
-            backgroundImage:
-              "linear-gradient(to right, currentColor 1px, transparent 1px), linear-gradient(to bottom, currentColor 1px, transparent 1px)",
-            backgroundSize: "48px 48px",
-            maskImage: "radial-gradient(ellipse 80% 70% at 50% 35%, #000 40%, transparent 100%)",
-            WebkitMaskImage: "radial-gradient(ellipse 80% 70% at 50% 35%, #000 40%, transparent 100%)",
-          }}
-        />
+        <HeroGrid className="inset-x-0 -top-28 bottom-0" />
         <div className="flex items-center justify-between gap-8">
           <h1
             className="text-[14vw] sm:text-[10vw] lg:text-[7.5vw] font-extrabold leading-[0.88] tracking-[-0.04em] text-gray-900 dark:text-white"
@@ -41,8 +31,10 @@ export default function HomeBlend({ t }) {
             <br />
             <span className="text-gray-400 dark:text-gray-500">Sulistiyo</span>
           </h1>
-          <BankIllustration className="hidden md:block w-[36vw] max-w-[480px] flex-shrink-0" />
+          <ExpertiseAnimation className="hidden lg:block w-[54vw] max-w-[820px] flex-shrink-0" />
         </div>
+        {/* Layar kecil: hanya panel alur kerja, penuh selebar konten */}
+        <ExpertiseAnimation compact className="lg:hidden mt-8 w-full max-w-md" />
 
         <div className="grid lg:grid-cols-12 gap-8 lg:gap-10 mt-10">
           <div className="lg:col-span-5">

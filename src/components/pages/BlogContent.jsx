@@ -1,4 +1,5 @@
 "use client";
+import HeroGrid from "@/components/HeroGrid";
 import Image from "next/image";
 import a1 from "@/assets/image/blog/Artikel-1.jpg";
 import a2 from "@/assets/image/blog/Artikel-2.jpg";
@@ -73,8 +74,8 @@ export default function BlogContent() {
   const t = i18n[lang].blog;
 
   return (
-    <div className="relative pt-28 pb-24">
-      <div className="absolute inset-0 dot-grid pointer-events-none opacity-40" />
+    <div className="relative isolate pt-28 pb-24">
+      <HeroGrid />
 
       <div className="relative px-5 sm:px-8 lg:px-12">
 

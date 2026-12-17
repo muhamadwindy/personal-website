@@ -1,4 +1,5 @@
 "use client";
+import HeroGrid from "@/components/HeroGrid";
 import ContactForm from "@/components/ContactForm";
 import { useLanguage } from "@/components/LanguageProvider";
 import i18n from "@/data/i18n";
@@ -36,8 +37,8 @@ export default function ContactContent() {
   ];
 
   return (
-    <div className="relative pt-28 pb-20">
-      <div className="absolute inset-0 dot-grid pointer-events-none opacity-40" />
+    <div className="relative isolate pt-28 pb-20">
+      <HeroGrid />
 
       <div className="relative px-5 sm:px-8 lg:px-12">
         <div className="text-center mb-16">

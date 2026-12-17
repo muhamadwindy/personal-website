@@ -66,11 +66,6 @@ h3 {
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
 
-/* Latar polos (dulu pola titik); kelas dipertahankan agar markup lama tidak rusak. */
-.dot-grid {
-  background-image: none;
-}
-
 .skill-tag {
   background: #ffffff;
   border: 1px solid #e5e7eb;
@@ -168,4 +163,100 @@ button:focus-visible {
 .dark a:focus-visible,
 .dark button:focus-visible {
   outline-color: #c4b5fd;
+}
+
+/* Animasi hero Beranda (ExpertiseAnimation): satu siklus 9 detik, hanya transform/opacity/dashoffset. */
+.xa .xa-fill,
+.xa .xa-bar,
+.xa .xa-needle,
+.xa .xa-stamp,
+.xa .xa-ring {
+  transform-box: fill-box;
+  animation-duration: 9s;
+  animation-iteration-count: infinite;
+  animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+}
+.xa .xa-fill { transform-origin: left center; animation-name: xa-fill; }
+.xa .xa-fill-1 { animation-name: xa-fill-1; }
+.xa .xa-fill-2 { animation-name: xa-fill-2; }
+.xa .xa-arc { animation: xa-arc 9s cubic-bezier(0.4, 0, 0.2, 1) infinite; }
+.xa .xa-needle { transform-origin: center bottom; animation-name: xa-needle; }
+.xa .xa-ring { transform-origin: center; animation-name: xa-ring; }
+.xa .xa-bar { transform-origin: center bottom; animation-name: xa-bar; }
+.xa .xa-bar-1 { animation-name: xa-bar-1; }
+.xa .xa-bar-2 { animation-name: xa-bar-2; }
+.xa .xa-bar-3 { animation-name: xa-bar-3; }
+.xa .xa-stamp { transform-origin: center; animation-name: xa-stamp; }
+
+@keyframes xa-fill   { 0%, 2% { transform: scaleX(0); } 10%, 92% { transform: scaleX(1); } 100% { transform: scaleX(0); } }
+@keyframes xa-fill-1 { 0%, 8% { transform: scaleX(0); } 16%, 92% { transform: scaleX(1); } 100% { transform: scaleX(0); } }
+@keyframes xa-fill-2 { 0%, 14% { transform: scaleX(0); } 22%, 92% { transform: scaleX(1); } 100% { transform: scaleX(0); } }
+@keyframes xa-arc    { 0%, 34% { stroke-dashoffset: 170; } 48%, 92% { stroke-dashoffset: 40; } 100% { stroke-dashoffset: 170; } }
+@keyframes xa-needle { 0%, 34% { transform: rotate(-90deg); } 48%, 92% { transform: rotate(48deg); } 100% { transform: rotate(-90deg); } }
+@keyframes xa-ring   { 0%, 42% { opacity: 0; transform: scale(1.4); } 50% { opacity: 1; transform: scale(1); } 55% { transform: scale(1.08); } 60%, 92% { opacity: 1; transform: scale(1); } 100% { opacity: 0; } }
+@keyframes xa-bar    { 0%, 58% { transform: scaleY(0.1); } 66%, 92% { transform: scaleY(1); } 100% { transform: scaleY(0.1); } }
+@keyframes xa-bar-1  { 0%, 61% { transform: scaleY(0.1); } 69%, 92% { transform: scaleY(1); } 100% { transform: scaleY(0.1); } }
+@keyframes xa-bar-2  { 0%, 64% { transform: scaleY(0.1); } 72%, 92% { transform: scaleY(1); } 100% { transform: scaleY(0.1); } }
+@keyframes xa-bar-3  { 0%, 67% { transform: scaleY(0.1); } 75%, 92% { transform: scaleY(1); } 100% { transform: scaleY(0.1); } }
+@keyframes xa-stamp  { 0%, 76% { opacity: 0; transform: scale(0.4) rotate(-20deg); } 82% { opacity: 1; transform: scale(1.12) rotate(0); } 86%, 92% { opacity: 1; transform: scale(1); } 100% { opacity: 0; transform: scale(1); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .xa * { animation: none !important; }
+  .xa .xa-arc { stroke-dashoffset: 40; }
+  .xa .xa-needle { transform: rotate(48deg); }
+}
+
+/* Alur status aplikasi di animasi hero: tahap aktif penuh, tahap selesai tetap samar. */
+.xa .xa-step, .xa .xa-cursor, .xa .xa-act, .xa .xa-doc, .xa .xa-log { animation-duration: 9s; animation-iteration-count: infinite; animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1); }
+.xa .xa-step-0 { animation-name: xa-step-0; }
+.xa .xa-step-1 { animation-name: xa-step-1; }
+.xa .xa-step-2 { animation-name: xa-step-2; }
+.xa .xa-cursor { animation-name: xa-cursor; }
+@keyframes xa-step-0 { 0%, 3% { opacity: 0; } 6%, 30% { opacity: 1; } 34%, 92% { opacity: 0.35; } 100% { opacity: 0; } }
+@keyframes xa-step-1 { 0%, 32% { opacity: 0; } 36%, 70% { opacity: 1; } 74%, 92% { opacity: 0.35; } 100% { opacity: 0; } }
+@keyframes xa-step-2 { 0%, 72% { opacity: 0; } 76%, 92% { opacity: 1; } 100% { opacity: 0; } }
+/* Koordinat lokal panel kiri: tahap di (70|200|330, 251), aktor di (…, 140), berkas di atas aktor (y 84). */
+@keyframes xa-cursor {
+  0% { opacity: 0; transform: translate(120px, 300px); }
+  4%, 30% { opacity: 1; transform: translate(72px, 254px); }
+  34%, 70% { opacity: 1; transform: translate(202px, 254px); }
+  74%, 92% { opacity: 1; transform: translate(332px, 254px); }
+  100% { opacity: 0; transform: translate(332px, 254px); }
+}
+.xa .xa-act-0 { animation-name: xa-act-0; }
+.xa .xa-act-1 { animation-name: xa-act-1; }
+.xa .xa-act-2 { animation-name: xa-act-2; }
+@keyframes xa-act-0 { 0%, 3% { opacity: 0; } 6%, 30% { opacity: 1; } 34%, 100% { opacity: 0; } }
+@keyframes xa-act-1 { 0%, 32% { opacity: 0; } 36%, 70% { opacity: 1; } 74%, 100% { opacity: 0; } }
+@keyframes xa-act-2 { 0%, 72% { opacity: 0; } 76%, 92% { opacity: 1; } 100% { opacity: 0; } }
+.xa .xa-doc { animation-name: xa-doc; }
+@keyframes xa-doc {
+  0% { opacity: 0; transform: translate(70px, 100px); }
+  5%, 30% { opacity: 1; transform: translate(70px, 84px); }
+  36%, 70% { opacity: 1; transform: translate(200px, 84px); }
+  76%, 92% { opacity: 1; transform: translate(330px, 84px); }
+  100% { opacity: 0; transform: translate(330px, 84px); }
+}
+.xa .xa-log-0 { animation-name: xa-log-0; }
+.xa .xa-log-1 { animation-name: xa-log-1; }
+.xa .xa-log-2 { animation-name: xa-log-2; }
+@keyframes xa-log-0 { 0%, 6% { opacity: 0; } 10%, 92% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes xa-log-1 { 0%, 38% { opacity: 0; } 42%, 92% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes xa-log-2 { 0%, 78% { opacity: 0; } 82%, 92% { opacity: 1; } 100% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .xa .xa-step-0, .xa .xa-step-1 { opacity: 0.35; }
+  .xa .xa-cursor, .xa .xa-act-0, .xa .xa-act-1 { opacity: 0; }
+  .xa .xa-doc { transform: translate(330px, 84px); }
+}
+
+/* Skenario bergiliran di panel alur (kredit -> GRC -> KPI): 3 x 9 detik, berganti saat siklus memudar. */
+.xa .xa-sc { animation: 27s linear infinite; }
+.xa .xa-sc-0 { animation-name: xa-sc-0; }
+.xa .xa-sc-1 { animation-name: xa-sc-1; }
+.xa .xa-sc-2 { animation-name: xa-sc-2; }
+@keyframes xa-sc-0 { 0%, 31.5% { opacity: 1; } 33%, 98.5% { opacity: 0; } 100% { opacity: 1; } }
+@keyframes xa-sc-1 { 0%, 32% { opacity: 0; } 33.5%, 65% { opacity: 1; } 66.5%, 100% { opacity: 0; } }
+@keyframes xa-sc-2 { 0%, 65.5% { opacity: 0; } 67%, 98.5% { opacity: 1; } 100% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .xa .xa-sc-1, .xa .xa-sc-2 { opacity: 0; }
 }

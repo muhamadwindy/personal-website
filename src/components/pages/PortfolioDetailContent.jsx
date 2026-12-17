@@ -1,5 +1,6 @@
 "use client";
 
+import HeroGrid from "@/components/HeroGrid";
 import Image from "next/image";
 import Link from "next/link";
 import { useLanguage } from "@/components/LanguageProvider";
@@ -12,8 +13,8 @@ export default function PortfolioDetailContent({ project: base }) {
   const project = { ...base, ...(base.locales?.[lang] ?? {}) };
 
   return (
-    <div className="relative pt-28 pb-20">
-      <div className="absolute inset-0 dot-grid pointer-events-none opacity-40" />
+    <div className="relative isolate pt-28 pb-20">
+      <HeroGrid />
 
       <div className="relative px-5 sm:px-8 lg:px-12">
         {/* Back link */}

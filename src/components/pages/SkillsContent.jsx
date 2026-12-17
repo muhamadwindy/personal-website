@@ -1,4 +1,5 @@
 "use client";
+import HeroGrid from "@/components/HeroGrid";
 import Link from "next/link";
 import { useLanguage } from "@/components/LanguageProvider";
 import i18n from "@/data/i18n";
@@ -138,7 +139,8 @@ export default function SkillsContent() {
   const c = copy[lang] ?? copy.en;
 
   return (
-    <div className="pt-28 pb-24 px-5 sm:px-8 lg:px-12">
+    <div className="relative isolate pt-28 pb-24 px-5 sm:px-8 lg:px-12">
+      <HeroGrid />
       <header className="max-w-3xl mb-14">
         <p className="text-sm font-semibold text-violet-700 dark:text-violet-300 mb-3">{t.tag}</p>
         <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-gray-900 dark:text-white leading-tight mb-4">
