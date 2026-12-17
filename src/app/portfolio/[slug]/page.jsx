@@ -21,6 +21,22 @@ const projects = [
     ],
     urlApp: "https://muhamadwindy.github.io/company-profile/",
     urlGithub: "https://github.com/muhamadwindy/company-profile",
+    locales: {
+      id: {
+        subtitle: "Website Profil Perusahaan",
+        description:
+          "Website profil perusahaan ini saya bangun dengan HTML, CSS, dan JavaScript dasar. Tujuannya untuk mengasah kemampuan membuat antarmuka yang menarik dan semantik, layout responsif, serta manipulasi DOM dengan JavaScript.",
+        longDescription:
+          "Proyek ini jadi kesempatan berlatih dasar-dasar web tanpa bergantung pada framework. Desainnya bersih dan profesional untuk perusahaan fintech, dengan animasi scroll yang halus, navigasi responsif, bagian layanan, dan form kontak. Seluruh layout dirancang dari nol dengan CSS Grid dan Flexbox.",
+        features: [
+          "Layout responsif di semua perangkat",
+          "Animasi scroll yang halus",
+          "Struktur HTML semantik",
+          "Layout dengan CSS Grid & Flexbox",
+          "Form kontak dengan validasi",
+        ],
+      },
+    },
   },
   {
     slug: "LOS",
@@ -41,6 +57,22 @@ const projects = [
     ],
     urlApp: "",
     urlGithub: "",
+    locales: {
+      id: {
+        subtitle: "Aplikasi Web Keuangan",
+        description:
+          "Aplikasi web ini membantu perusahaan keuangan dan perbankan dalam kegiatan operasionalnya. Seluruh alur pemberian kredit ditangani, dari pengajuan sampai persetujuan dan pencairan.",
+        longDescription:
+          "Sistem loan origination lengkap yang dibangun untuk lingkungan enterprise internal. Sistem ini merapikan seluruh siklus kredit, dari pengajuan awal, analisis kredit, persetujuan, sampai pencairan. Hak akses diatur per divisi, dan setiap langkah tercatat di jejak audit untuk kebutuhan kepatuhan regulator.",
+        features: [
+          "Pengelolaan pengajuan kredit",
+          "Alur persetujuan bertingkat",
+          "Hak akses berbasis peran",
+          "Jejak audit & laporan kepatuhan",
+          "Dashboard dengan analitik",
+        ],
+      },
+    },
   },
   {
     slug: "news-portal",
@@ -61,6 +93,22 @@ const projects = [
     ],
     urlApp: "https://muhamadwindy.github.io/sulistiyo-news/",
     urlGithub: "https://github.com/muhamadwindy/sulistiyo-news",
+    locales: {
+      id: {
+        subtitle: "Website Portal Berita",
+        description:
+          "Website portal berita yang saya buat dengan JavaScript murni. Dalam pengembangannya saya menerapkan integrasi API, rendering konten dinamis, dan desain responsif.",
+        longDescription:
+          "Portal berita yang berfungsi penuh, dibangun sepenuhnya dengan JavaScript murni tanpa framework. Datanya diambil dari REST API berita publik dan ditampilkan secara real time. Fiturnya antara lain filter kategori, pencarian artikel, slider utama, dan lazy loading gambar agar halaman tetap cepat.",
+        features: [
+          "Berita real time dari REST API",
+          "Filter kategori & kata kunci",
+          "Pencarian artikel",
+          "Lazy loading gambar",
+          "Desain responsif mobile-first",
+        ],
+      },
+    },
   },
   {
     slug: "admin-app",
@@ -82,6 +130,23 @@ const projects = [
     ],
     urlApp: "https://muhamadwindy.github.io/admin-app/",
     urlGithub: "https://github.com/muhamadwindy/admin-app",
+    locales: {
+      id: {
+        subtitle: "Manajemen Identitas & Akses Perbankan",
+        description:
+          "Konsol manajemen identitas dan akses pegawai yang dibangun full-stack sebagai studi kasus perbankan. Setiap perubahan akun (buat, ubah, nonaktifkan, atau off-boarding) wajib melalui persetujuan maker–checker, dilindungi login NIP + password dengan OTP tambahan, dan tercatat di jejak audit setara standar kepatuhan.",
+        longDescription:
+          "Dibangun dari awal sampai akhir dengan Next.js 14 dan Prisma di atas SQLite, CoreAccess meniru cara back-office bank mengatur akses pegawai. Empat peran (Super Admin, Admin sebagai Maker, Approver sebagai Checker, dan Auditor) memisahkan tugas secara struktural: tidak ada satu peran pun yang bisa mengajukan sekaligus menyetujui perubahan. Login memakai NIP + password dengan OTP tambahan (di-hash, punya masa berlaku, dan dibatasi percobaannya), sesi tersimpan di database dan bisa dicabut per perangkat (bukan sekadar JWT), serta akun terkunci setelah beberapa kali gagal login. Setiap pembuatan, perubahan, penonaktifan, atau off-boarding pegawai diajukan sebagai permintaan perubahan dengan perbandingan sebelum/sesudah per field, masuk antrean persetujuan, dan baru berlaku setelah disetujui pengguna lain, termasuk pengaman agar tidak bisa menyetujui pengajuan sendiri. Setiap kejadian login dan keputusan tata kelola tercatat di audit log yang tidak bisa diubah, lengkap dengan filter dan export CSV. Tampilannya memakai design system buatan sendiri (huruf IBM Plex, palet navy/emas khas enterprise, tabel data padat yang bisa diurutkan), sengaja dibuat agar tidak terlihat seperti dashboard AI generik.",
+        features: [
+          "Alur persetujuan maker–checker dengan review perbedaan sebelum/sesudah per field",
+          "Login NIP + password dengan OTP tambahan yang di-hash, punya masa berlaku, dan dibatasi percobaannya",
+          "Sesi tersimpan di database dan bisa dicabut per perangkat, bukan sekadar JWT",
+          "Akun terkunci setelah gagal login berulang & wajib ganti password untuk akun baru",
+          "Jejak audit yang tidak bisa diubah untuk setiap kejadian login & tata kelola, dengan export CSV",
+          "Model 4 peran yang memisahkan tugas secara struktural",
+        ],
+      },
+    },
   },
   {
     slug: "restologi",
@@ -102,6 +167,22 @@ const projects = [
     ],
     urlApp: "https://muhamadwindy.github.io/restologi",
     urlGithub: "https://github.com/muhamadwindy/restologi",
+    locales: {
+      id: {
+        subtitle: "Aplikasi Pencarian Restoran",
+        description:
+          "Katalog restoran untuk menjelajahi tempat makan terbaik di berbagai kota dan negara. Dari cita rasa tradisional sampai kreasi baru, berisi tempat-tempat yang layak dicoba.",
+        longDescription:
+          "Restologi adalah Progressive Web App (PWA) yang membantu pengguna menemukan restoran di berbagai kota. Aplikasi ini tetap bisa dipakai saat offline berkat Service Worker, sehingga restoran favorit bisa dilihat tanpa koneksi. Datanya diambil dari API restoran Dicoding, dan pengembangannya mengikuti praktik aksesibilitas web.",
+        features: [
+          "Progressive Web App yang bisa dipakai offline",
+          "Pencarian & filter restoran",
+          "Bisa dipasang di layar utama (home screen)",
+          "Lazy loading & optimasi gambar",
+          "Sesuai standar aksesibilitas WCAG",
+        ],
+      },
+    },
   },
   {
     slug: "saham-screener",
@@ -129,6 +210,25 @@ const projects = [
     ],
     urlApp: "https://saham-screener-xi.vercel.app/",
     urlGithub: "https://github.com/muhamadwindy/saham-screener",
+    locales: {
+      id: {
+        subtitle: "Fintech · Dashboard Analisis Saham",
+        description:
+          "Aplikasi full-stack untuk menyaring saham di Bursa Efek Indonesia (IDX), dengan fokus pada saham non-bank yang sesuai syariah. Setiap saham dinilai dari tiga sisi (kesehatan fundamental, momentum teknikal, dan aliran broker untuk mendeteksi akumulasi institusi), lalu diurutkan berdasarkan skor gabungan di dashboard live.",
+        longDescription:
+          "Dibangun dari awal sampai akhir dalam waktu kurang dari dua minggu, proyek ini menggabungkan pipeline ETL Python (GitHub Actions, cron harian), database Neon PostgreSQL yang dikelola Drizzle ORM, dan dashboard Next.js 14 App Router. Data fundamental diambil per kuartal dari Yahoo Finance (yfinance) dan dinilai dari pertumbuhan pendapatan/EPS tahunan, tren gross margin, DER, dan interest coverage. Indikator teknikal (RSI, SMA, volume z-score, price action) dihitung dengan pandas. Aliran broker memakai data ringkasan broker IDX yang tersedia publik untuk mendeteksi pola akumulasi institusi. Dashboard-nya menampilkan grafik IHSG real time lewat widget TradingView, sidebar distribusi skor, dan tautan sekali klik ke Stockbit atau TradingView untuk tiap saham, semuanya dengan mode terang dan gelap.",
+        features: [
+          "Skor tiga faktor: Fundamental (F), Teknikal (T), Aliran Broker (FB), digabung jadi skor komposit",
+          "ETL harian otomatis lewat GitHub Actions: ambil OHLCV, hitung indikator, perbarui skor",
+          "Data fundamental per kuartal dari Yahoo Finance: pendapatan/EPS tahunan, DER, ICR, gross margin",
+          "Deteksi akumulasi broker (aliran bandar) dari data ringkasan broker IDX yang publik",
+          "Dashboard layar penuh 2 kolom: tabel saham berperingkat + sidebar distribusi skor",
+          "Grafik IHSG real time lewat TradingView, tema ikut mode terang/gelap",
+          "Tautan sekali klik ke Stockbit & TradingView di setiap baris saham",
+          "Pengalih mode terang/gelap yang tersimpan di localStorage, tanpa kedip saat halaman dimuat",
+        ],
+      },
+    },
   },
   {
     slug: "kpi-plus",
@@ -194,6 +294,22 @@ const projects = [
     ],
     urlApp: "https://musholla-baitul-muttaqin.vercel.app/",
     urlGithub: "",
+    locales: {
+      id: {
+        subtitle: "Website Profil Musholla",
+        description:
+          "Website profil Musholla Baitul Muttaqin yang berisi informasi jadwal sholat, kegiatan musholla, dan fasilitas untuk masyarakat sekitar.",
+        longDescription:
+          "Proyek ini adalah website profil musholla untuk masyarakat sekitar, dibangun dengan Next.js dan Tailwind CSS. Isinya identitas musholla, jadwal sholat harian, program kegiatan, dan informasi fasilitas dalam tampilan yang bersih dan mudah diakses. Website di-deploy di Vercel agar cepat dan andal.",
+        features: [
+          "Profil dan identitas musholla",
+          "Tampilan jadwal sholat harian",
+          "Program & kegiatan masyarakat",
+          "Layout responsif di semua perangkat",
+          "Performa cepat dengan Next.js & Vercel",
+        ],
+      },
+    },
   },
   {
     slug: "grc-plus",
@@ -220,6 +336,24 @@ const projects = [
     urlApp: "https://grc-plus.vercel.app/",
     urlGithub: "",
     repoOnRequest: true,
+    locales: {
+      id: {
+        subtitle: "Alur Review Risiko Terintegrasi",
+        description:
+          "Platform governance, risk & compliance full-stack yang membawa sebuah aktivitas bisnis dari self-assessment risiko 1st Line, validasi 2nd Line, sampai Nota Dinas bertanda tangan dan monitoring tindak lanjut, semuanya dalam rantai persetujuan berbasis peran yang tercatat.",
+        longDescription:
+          "GRC plus mendigitalkan proses review risiko lembaga yang diawasi regulator dari awal sampai akhir. Staf unit memilih template aktivitas, menilai tingkat risiko inheren dan efektivitas kontrol (KPMR) tiap risiko, lalu sistem menghitung net risk, skor komposit, dan rekomendasi dengan perhitungan bilangan bulat yang presisi. Pengajuan kemudian naik melalui rantai persetujuan 1st Line; aktivitas di atas batas kewenangan direktur group berlanjut ke 2nd Line, didisposisikan ke reviewer yang memvalidasi setiap risiko lewat grid perbandingan 1st vs 2nd Line. Nota Dinas ditulis di editor TipTap dengan kanvas A4 yang akurat per halaman, mendapat nomor sementara lalu nomor final, ditandatangani otomatis saat direktur menyetujui, dan dicetak ke PDF dengan QR code yang mengarah ke halaman verifikasi publik. Laporan Executive Summary dibuat sebagai PDF dari data yang sama dengan tampilan di layar. Setiap perubahan dilindungi row lock dan versioning optimistis, tercatat di riwayat workflow dan audit log, serta dikirim ke pengguna sebagai notifikasi dan kotak tugas terpadu. Dibangun dengan Next.js 16 App Router, Prisma 7 di Neon PostgreSQL, autentikasi Argon2id dengan batas sesi idle/absolut, dan design system terang/gelap.",
+        features: [
+          "Self-assessment risiko dengan skor inheren, KPMR, net risk & komposit otomatis",
+          "Rantai persetujuan bertingkat untuk 1st Line, disposisi, dan validasi 2nd Line, dengan revisi & alih tugas",
+          "Grid perbandingan 1st vs 2nd Line yang menandai setiap nilai yang berubah",
+          "Editor Nota Dinas di kanvas A4 dengan penomoran otomatis, tanda tangan otomatis & verifikasi QR",
+          "Laporan PDF (Executive Summary) dan Nota Dinas dibuat di server dari data live",
+          "Kotak tugas terpadu, notifikasi, pemantauan SLA hari kerja, dan riwayat workflow lengkap",
+          "Row locking + versioning optimistis agar reviewer yang bekerja bersamaan tidak saling menimpa",
+        ],
+      },
+    },
   },
 ];
 

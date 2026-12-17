@@ -82,6 +82,34 @@ const projects = [
   },
 ];
 
+// Teks kartu dalam bahasa Indonesia, per slug; bahasa Inggris memakai teks di `projects`.
+const ID_TEXT = {
+  "musholla-baitul-muttaqin": {
+    subtitle: "Website Profil Musholla",
+    description: "Website profil responsif untuk musholla, berisi jadwal sholat, kegiatan, dan informasi fasilitas, dibangun dengan Next.js.",
+  },
+  "saham-screener": {
+    subtitle: "Fintech · Dashboard Analisis Saham",
+    description: "Dashboard full-stack untuk menyaring saham IDX, menggabungkan skor fundamental, indikator teknikal, dan analisis aliran broker (deteksi bandar) dengan pipeline ETL harian otomatis, dibangun dengan Next.js 14, Python, dan Neon PostgreSQL.",
+  },
+  "admin-app": {
+    subtitle: "Manajemen Identitas & Akses Perbankan",
+    description: "Konsol manajemen identitas dan akses pegawai, dibuat sebagai studi kasus perbankan. Setiap perubahan akun wajib melalui persetujuan maker–checker, dilindungi login dengan OTP tambahan dan jejak audit yang tidak bisa diubah.",
+  },
+  "company-profile": {
+    subtitle: "Website Profil Perusahaan",
+    description: "Profil perusahaan yang semantik dan responsif, dengan animasi scroll halus dan layout rapi, dibangun dari nol tanpa framework.",
+  },
+  "news-portal": {
+    subtitle: "Website Portal Berita",
+    description: "Portal berita live dari REST API, dengan filter kategori, pencarian, dan lazy loading gambar agar tetap cepat.",
+  },
+  restologi: {
+    subtitle: "Progressive Web App",
+    description: "PWA pencarian restoran yang bisa dipakai offline lewat Service Worker, bisa dipasang di layar utama, dan sesuai standar aksesibilitas WCAG.",
+  },
+};
+
 
 function Tag({ name }) {
   return (
@@ -132,7 +160,9 @@ export default function PortfolioContent() {
 
         {/* Project Grid */}
         <div className="grid sm:grid-cols-2 xl:grid-cols-3 gap-5">
-          {projects.map((project) => (
+          {projects.map((base) => {
+            const project = lang === "id" ? { ...base, ...ID_TEXT[base.slug] } : base;
+            return (
             <div
               key={project.slug}
               className="glass-card rounded-lg overflow-hidden flex flex-col">
@@ -173,13 +203,14 @@ export default function PortfolioContent() {
                   )}
                   {project.urlApp && (
                     <a href={project.urlApp} target="_blank" rel="noreferrer" className="text-xs text-gray-500 hover:text-gray-800 dark:hover:text-gray-200 transition-colors ml-auto">
-                      Live demo
+                      {lang === "id" ? "Demo langsung" : "Live demo"}
                     </a>
                   )}
                 </div>
               </div>
             </div>
-          ))}
+            );
+          })}
         </div>
 
         {/* Bottom CTA */}
